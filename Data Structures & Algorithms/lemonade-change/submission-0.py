@@ -1,0 +1,23 @@
+class Solution:
+    def lemonadeChange(self, bills: List[int]) -> bool:
+        ten = 0
+        five = 0
+
+        for val in bills:
+            if val == 5:
+                five += 1
+            elif val == 10:
+                if five >= 1:
+                    five -= 1
+                    ten += 1
+                else:
+                    return False
+            if val == 20:
+                if ten >= 1 and five >= 1:
+                    ten -= 1
+                    five -= 1
+                elif five >= 3:
+                    five -= 3
+                else:
+                    return False
+        return True
